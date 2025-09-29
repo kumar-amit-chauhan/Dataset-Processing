@@ -1,0 +1,46 @@
+import json
+import pandas as pd
+from collections import Counter
+Example assumes JSON Lines format: {"english": "...", "hindi": "..."}
+
+data = []
+with open("train.json", "r", encoding="utf-8") as f:
+    for line in f:
+        row = json.loads(line.strip())
+        data.append([row["english"], row["hindi"]])
+
+df = pd.DataFrame(data, columns=["English", "Hindi"])
+
+
+df = df.head(10000)
+
+eng_words = " ".join(df["English"]).split()
+hin_words = " ".join(df["Hindi"]).split()
+
+eng_freq = Counter(eng_words)
+hin_freq = Counter(hin_words)
+
+eng_filtered = {w: c for w, c in eng_freq.items() if 5 <= c <= 50}
+hin_filtered = {w: c for w, c in hin_freq.items() if 5 <= c <= 50}
+
+freq_df = pd.DataFrame({
+    "English_Word": list(eng_filtered.keys()),
+    "Freq_English": list(eng_filtered.values())
+})
+
+freq_df["Freq_Hindi"] = freq_df["English_Word"].map(hin_filtered).fillna(0).astype(int)
+freq_df["Difference"] = freq_df["Freq_English"] - freq_df["Freq_Hindi"]
+
+valid_words = freq_df[(freq_df["Difference"] >= -10) & (freq_df["Difference"] <= 10)]
+def calc_freq(sentence, freq_dict):
+    return sum(freq_dict.get(w, 0) for w in sentence.split())
+
+df["Frequency (English)"] = df["English"].apply(lambda x: calc_freq(x, eng_filtered))
+df["Frequency (Hindi)"] = df["Hindi"].apply(lambda x: calc_freq(x, hin_filtered))
+df["Difference"] = df["Frequency (English)"] - df["Frequency (Hindi)"]
+
+df_final = df[(df["Difference"] >= -10) & (df["Difference"] <= 10)]
+
+df_final.to_excel("cleaned_dataset.xlsx", index=False, engine="openpyxl")
+
+print("Processing complete. File saved as cleaned_dataset.xlsx")
