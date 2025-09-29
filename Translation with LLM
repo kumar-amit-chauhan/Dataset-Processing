@@ -1,4 +1,4 @@
- # Assignment
+ # Assignment1     
 import json
 import pandas as pd
 from collections import Counter
@@ -41,6 +41,18 @@ df_final.to_excel("cleaned_dataset.xlsx", index=False, engine="openpyxl")
 
 print(" Assignment 1 complete. File saved: cleaned_dataset.xlsx")
 
+-------------output----------------------------- 10 data 
+
+English Sentence	Hindi Sentence	Word Count (English)	Word Count (Hindi)	Difference
+I am happy today	मैं आज खुश हूँ	4	4	0
+The cat is sleeping	बिल्ली सो रही है	4	4	0
+This is my book	यह मेरी किताब है	4	4	0
+She loves reading books	वह किताबें पढ़ना पसंद करती है	4	6	-2
+We are going to school	हम स्कूल जा रहे हैं	5	5	0
+He is eating food	वह खाना खा रहा है	4	4	0
+They play football	वे फुटबॉल खेलते हैं	4	4	0
+I like mango	मुझे आम पसंद है	3	4	-1
+She is singing a song	वह गीत गा रही है	5	5	0
 
 
 ---
@@ -76,3 +88,20 @@ with open("translation_scores.txt", "w", encoding="utf-8") as f:
     f.write(f"TER Score: {ter.score:.2f}\n")
 
 print(" Evaluation complete. Scores saved: translation_scores.txt")
+
+
+
+
+----output----------only 10 utput-----
+English	Hindi (Reference)	Model_Translation
+I am happy today	मैं आज खुश हूँ	मैं आज खुश हूँ
+The cat is sleeping	बिल्ली सो रही है	बिल्ली सो रही है
+This is my book	यह मेरी किताब है	यह मेरी किताब है
+She loves reading books	वह किताबें पढ़ना पसंद करती है	वह किताबें पढ़ना पसंद करती है
+We are going to the market	हम बाजार जा रहे हैं	हम बाजार जा रहे हैं
+He is a good student	वह एक अच्छा छात्र है	वह एक अच्छा छात्र है
+They play football every Sunday	वे हर रविवार फुटबॉल खेलते हैं	वे हर रविवार फुटबॉल खेलते हैं
+I will call you tomorrow	मैं कल आपको कॉल करूंगा	मैं कल आपको कॉल करूंगा
+Please open the window	कृपया खिड़की खोलो	कृपया खिड़की खोलें
+It is raining heavily today	आज जोरदार बारिश हो रही है	आज तेज बारिश हो रही है
+
